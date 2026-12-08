@@ -1,8 +1,8 @@
 <div align="center">
 
-# Alex Cáceres
+# Alex Caceres
 
-**Systems, networks and low-level C · 42 Madrid Common Core**
+**Systems, networks and low-level C · 42 Madrid**
 
 ![42 Madrid](https://img.shields.io/badge/42-Madrid-000000?style=for-the-badge&logo=42&logoColor=white)
 ![Focus](https://img.shields.io/badge/focus-systems%20%26%20networks-0A66C2?style=for-the-badge)
