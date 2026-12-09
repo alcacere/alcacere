@@ -29,6 +29,49 @@
   <img src="https://img.shields.io/badge/Vault-FFEC6E?style=flat-square&logo=vault&logoColor=black" alt="HashiCorp Vault" />
 </p>
 
+### Team projects: networking and infrastructure
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+
+**[webserv](https://github.com/axelcacerest/42_webserv)**: HTTP/1.1 server in C++98, team of 3
+
+A web server written from scratch with no external libraries. It runs one non-blocking `epoll` event loop for every client, is configured like NGINX (`server` blocks, listen ports, per-route rules), and serves static files, uploads and CGI (Python, Bash, Node.js).
+
+**My part**
+- HTTP module: request parser, chunked transfer decoding, response builder and status codes
+- Router with longest-prefix location matching and path resolution
+- Cookie and session manager (bonus)
+- Hardening: header and line length limits, per-route body size limits, `501` for unknown transfer encodings, HTML-escaped directory listings against XSS
+
+![C++](https://img.shields.io/badge/C%2B%2B98-00599C?style=flat-square&logo=cplusplus&logoColor=white)
+![epoll](https://img.shields.io/badge/epoll-non--blocking%20I%2FO-555?style=flat-square)
+![HTTP/1.1](https://img.shields.io/badge/HTTP-1.1-555?style=flat-square)
+
+</td>
+    <td width="50%" valign="top">
+
+**ft_transcendence**: real-time web game platform, team of 4 <sub>(private team repository)</sub>
+
+Online Battleship with remote 1v1 matches, spectators and an AI opponent. It runs as a full Docker stack behind one HTTPS entry point, with Prometheus, Grafana and ELK for monitoring and logs.
+
+**My part**
+- **Security module (WAF + Vault):** NGINX with ModSecurity v3 and OWASP CRS v4 in blocking mode, TLS 1.2/1.3 only, security headers and rate limiting. HashiCorp Vault (Raft storage, TLS, AppRole) delivers every secret into read-only in-memory mounts, so no passwords remain in `.env`, compose files or `docker inspect`
+- **Real-time layer:** WebSockets with Django Channels and Redis, origin checks against cross-site hijacking, rate limiting and message validation
+- **Presence and reconnection:** Redis heartbeats with expiry, a 60-second grace period, and row locking against race conditions
+- Backend tests with pytest and a multi-connection match simulator
+
+![NGINX](https://img.shields.io/badge/NGINX-ModSecurity-009639?style=flat-square&logo=nginx&logoColor=white)
+![Vault](https://img.shields.io/badge/Vault-secrets-FFEC6E?style=flat-square&logo=vault&logoColor=black)
+![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white)
+![Django](https://img.shields.io/badge/Django-Channels-092E20?style=flat-square&logo=django&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+
+</td>
+  </tr>
+</table>
+
 ### Gallery
 
 <table>
@@ -90,11 +133,10 @@ flowchart LR
     end
 ```
 
-### GitHub stats
+### Most used languages
 
 <p align="center">
-  <img height="165" src="assets/stats.svg" alt="GitHub stats" />
-  <img height="165" src="assets/top-langs.svg" alt="Top languages" />
+  <img height="165" src="assets/top-langs.svg" alt="Most used languages" />
 </p>
 
 ---
