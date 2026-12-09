@@ -39,7 +39,7 @@
 
 A web server written from scratch with no external libraries. It runs one non-blocking `epoll` event loop for every client, is configured like NGINX (`server` blocks, listen ports, per-route rules), and serves static files, uploads and CGI (Python, Bash, Node.js).
 
-**My part**
+**My contribution**
 - HTTP module: request parser, chunked transfer decoding, response builder and status codes
 - Router with longest-prefix location matching and path resolution
 - Cookie and session manager (bonus)
@@ -56,7 +56,7 @@ A web server written from scratch with no external libraries. It runs one non-bl
 
 Online Battleship with remote 1v1 matches, spectators and an AI opponent. It runs as a full Docker stack behind one HTTPS entry point, with Prometheus, Grafana and ELK for monitoring and logs.
 
-**My part**
+**My contribution**
 - **Security module (WAF + Vault):** NGINX with ModSecurity v3 and OWASP CRS v4 in blocking mode, TLS 1.2/1.3 only, security headers and rate limiting. HashiCorp Vault (Raft storage, TLS, AppRole) delivers every secret into read-only in-memory mounts, so no passwords remain in `.env`, compose files or `docker inspect`
 - **Real-time layer:** WebSockets with Django Channels and Redis, origin checks against cross-site hijacking, rate limiting and message validation
 - **Presence and reconnection:** Redis heartbeats with expiry, a 60-second grace period, and row locking against race conditions
